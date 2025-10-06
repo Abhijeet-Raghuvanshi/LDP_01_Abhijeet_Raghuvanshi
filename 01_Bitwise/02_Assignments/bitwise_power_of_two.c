@@ -24,5 +24,5 @@ int main(void)
 	else 
 		printf("%d is NOT a power of 2\n", num);
 
-	return(0);/**
+	return(0);
 }
