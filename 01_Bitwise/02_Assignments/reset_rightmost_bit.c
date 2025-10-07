@@ -27,7 +27,7 @@ int main(void)
 
 	int temp = num;
 
-	while(mask < temp)
+	while(temp != 0)
 	{
 		if((temp & MASK1) == 1)
 		{
@@ -36,8 +36,12 @@ int main(void)
 			break;
 		}
 
-		temp = temp >> 1;
-		mask = mask << 1;
+		else
+		{
+			temp = temp >> 1;
+			mask = mask << 1;	
+		}
+		
 	}
 
 	return(0);
