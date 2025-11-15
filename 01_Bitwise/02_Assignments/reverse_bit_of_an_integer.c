@@ -21,9 +21,12 @@ int main(void)
 	printf("Enter a number : ");
 	scanf("%d", &num);
 
-	temp = num & 1;
-	num = num >> 1;
-	result = (result << 1) | temp;
+	while(num != 0)
+	{
+		temp = num & 1;
+		num = num >> 1;
+		result = (result << 1) | temp;
+	}
 
 	printf("The reversed binary is : %d (%X)", result, result);
 
