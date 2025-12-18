@@ -35,7 +35,7 @@ int main(void)
 	}
 
 	int start = 0;
-	//int end = nr_elements - 1;
+	int end = nr_elements - 1;
 
 	printf("\n\nElements Before Quick Sort : \n");
 
@@ -44,7 +44,7 @@ int main(void)
 		printf("%d\t", arr[le]);
 	}
 
-	QuickSort(arr, start, nr_elements);
+	QuickSort(arr, start, end);
 
 	// Result 
 	printf("\n\nElements after Quick Sort : \n");
@@ -96,5 +96,5 @@ int Partition(int *arr, int start, int end)
 	arr[ile + 1] = arr[end];
 	arr[end] = temp;
 
-	return ( ile + 1);
+	return (ile + 1);
 }

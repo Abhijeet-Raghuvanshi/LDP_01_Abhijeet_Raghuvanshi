@@ -56,7 +56,7 @@ int main(void)
 
 	for(int le = 0; le < NrElements; le++)
 	{
-		arr[le] = rand() % 100000000 + 1;
+		arr[le] = rand() % 1000000 + 1;
 	}
 
 	// Printing unsorted array
