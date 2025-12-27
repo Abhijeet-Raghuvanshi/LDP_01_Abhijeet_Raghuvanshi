@@ -16,36 +16,21 @@
 int main(void)
 {
 	// Local variable definnition
+	char String[1024]; 
 
-	int 	stringLength;
-    char	*pstring = NULL;
 
     // Code
 
-	// taking length input from user 
-	fprintf(stdout,"Enter string length : ");
-	scanf("%d", &stringLength);
-
-	getchar();
-
-	// Calling xmalloc() for memory allocation 
-
-	pstring = (char*) malloc(stringLength);
-
 	// Asking for string expression
 	fprintf(stdout,"Enter a string expression : ");
-	fgets(pstring, stringLength, stdin);
+	fgets(String, sizeof(String), stdin);
 
 	// Printing expression
 	fprintf(stdout,"Entered string : ");
-	fprintf(stdout, "%s", pstring);
-
-	// Destroying allocated memory
-	free(pstring);
-	pstring = NULL;
+	fprintf(stdout, "%s", String);
 
 
 	// Returning success
-	return(0);
+	return(SUCCESS);
 }
 	
