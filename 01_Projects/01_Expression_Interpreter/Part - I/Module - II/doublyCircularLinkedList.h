@@ -32,7 +32,7 @@ typedef 	struct Node 	node_t;
 typedef 	struct Node* 	pnode_t;
 typedef 	struct Node** 	ppnode_t;
 
-typedef  	(void*) 	data_t;
+typedef  	void* 		data_t;
 typedef  	int  		status_t;
 
 // structs
@@ -44,7 +44,7 @@ struct doublyCircularLinkedList
 	size_t 		NrElements;
 }; 	
 
-#define  	SIZE_DCLL  		(sizeof(doublyCircularLinkedList))
+#define  	SIZE_DCLL  		(sizeof(struct doublyCircularLinkedList))
 
 
 struct Node
@@ -54,7 +54,7 @@ struct Node
 	pnode_t 	pprev;
 };
 
-#define  	SIZE_NODE 		(sizeof(Node))
+#define  	SIZE_NODE 		(sizeof(struct Node))
 
 // Function pointer typedefinition
 typedef  	void(*PRINTFUNC)(data_t data);

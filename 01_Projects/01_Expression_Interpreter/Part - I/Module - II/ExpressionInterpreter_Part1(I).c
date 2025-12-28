@@ -17,51 +17,95 @@ Description :
 #include <stdio.h>
 #include <stdlib.h>
 #include "ExpressionInterpreter_Part1(I).h"
+#include "doublyCircularLinkedList.h"
 
 // Helper function definition 
 
-
-
-extern  void  	mvStringSeparator(char *String)
+extern  void*  	xmalloc_M(size_t nrbytes)
 {
 	// Code
 
-	// Local variables
-	int ole = 0;
+	void* 	p = (void*) malloc(nrbytes);
 
-	while(string[ole] != '\0')
+	// Error checking
+	if(NULL == p)
 	{
-		char subString[100];
-		int pos = 0;
-
-		for(int ile = ole; (string[ile] != ' ') || (string[ile] != '\0'); ile++)
-		{
-			subString[pos] = string[ile];
-			ole++;
-			pos++;
-		}
-
-		subString[pos] = '\0';
-		mvStringTokenization(subString);
-
-		ole++;
+		fprintf(stderr, "ERROR: Out Of Memory.\n");
+		exit(FAILURE);
 	}
+
+	// All is good
+	return(p);
 }
 
-
-extern 	void 	mvStringTokenization(char *token)
+extern  pqueue_t  CreateQueue()
 {
 	// Code
 
 	// Creating Queue
 	pqueue_t 	queue = mvqueue_CreateQueue();
 
-	// Enqueue token inside queue
-	mvqueue_Enqueue(queue, token);
+	// return queue
+	return(queue);
 }
 
-extern  void  	mvPrintString()
+extern  void  	mvStringSeparator(char *String, pqueue_t queue)
 {
 	// Code
-	mvqueue_PrintQueue(queue);
+
+	// Local variables
+	int ole = 0;
+
+
+	while(String[ole] != '\0')
+	{
+		char subString[100];
+		int pos = 0;
+
+		for(int ile = ole; (String[ile] != ' ') && (String[ile] != '\0'); ile++)
+		{
+			subString[pos] = String[ile];
+			ole++;
+			pos++;
+		}
+
+		subString[pos] = '\0';
+
+		mvStringTokenization(subString, queue);
+		ole++;
+	}
+
+}
+
+
+extern 	void 	mvStringTokenization(char *token, pqueue_t queue)
+{
+	// Code
+
+	// Enqueue token inside queue
+
+	mvqueue_Enqueue(queue, token);
+
+}
+
+extern  void  	mvPrintToken(pqueue_t queue)
+{
+	// Code
+	mvqueue_PrintQueue(queue, printdata);
+}
+
+extern  void  	printdata(data_t data)
+{
+	// Code
+	
+	//fprintf(stdout,"printing\t");
+
+	fprintf(stdout, "{%s}\t", data);
+}
+
+extern  void  	mvDestroy(pqueue_t queue)
+{
+	// Code
+
+	mvqueue_DestroyQueue(&queue);
 }

@@ -56,7 +56,7 @@ int main(void)
 	// Printing unsorted array
 	printf("\n\n");
 
-	printf("\nUnsorted array : \n");
+	//printf("\nUnsorted array : \n");
 
 	/*for(int le = 0; le < NrElements; le++)
 	{
@@ -81,7 +81,7 @@ int main(void)
 	// Printing array after insertion sorting
 
 	printf("Sorted\n");
-	printf("\nArray after Insertion Sorting : \n");
+	//printf("\nArray after Insertion Sorting : \n");
 	/*for(int le = 0; le < NrElements; le++)
 	{
 		printf("%lld\t", arr[le]);

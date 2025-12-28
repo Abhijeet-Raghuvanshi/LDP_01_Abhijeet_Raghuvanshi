@@ -8,7 +8,7 @@
 
 // Headers
 #include <stdio.h>
-
+#include "doublyCircularLinkedList.h"
 #include "queue.h"
 
 // Queue Interface Function Definition
@@ -22,20 +22,22 @@ extern 	pqueue_t 	mvqueue_CreateQueue()
 extern  status_t 	mvqueue_Enqueue(pqueue_t queue, data_t newdata)
 {
 	// Code
+
+
 	return(mvdcll_InsertFront(queue, newdata));
 }
 
-extern  int 	mvqueue_Dequeue(pqueue_t queue)
+extern  data_t 	mvqueue_Dequeue(pqueue_t queue)
 {
 	// Code
 	return(mvdcll_RemoveBack(queue));
 }
 
-extern  void 	mvqueue_PrintQueue(pqueue_t queue)
+extern  void 	mvqueue_PrintQueue(pqueue_t queue, PRINTFUNC printproc)
 {
 	// Code
 
-	return(mvdcll_PrintDCLL(queue));
+	return(mvdcll_PrintDCLL(queue, printproc));
 }
 
 extern  void 	mvqueue_DestroyQueue(ppqueue_t pqueue)

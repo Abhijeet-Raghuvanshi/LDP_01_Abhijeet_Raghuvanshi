@@ -7,6 +7,8 @@
 */
 
 // Headers 
+
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "doublyCircularLinkedList.h"
@@ -58,7 +60,7 @@ static  	status_t 	mvdcll_GenericInsert(pdcll_t list, pnode_t first, pnode_t mid
 	return(SUCCESS);
 }
 
-static  	int  		mvdcll_GenericRemove(pdcll_t list, pnode_t first, pnode_t mid, pnode_t last)
+static  	data_t  		mvdcll_GenericRemove(pdcll_t list, pnode_t first, pnode_t mid, pnode_t last)
 {
 	// Code
 	first -> pnext = last;
@@ -67,7 +69,7 @@ static  	int  		mvdcll_GenericRemove(pdcll_t list, pnode_t first, pnode_t mid, p
 	mid -> pnext = NULL;
 	mid -> pprev = NULL;
 
-	int toReturnData = mid -> m_data;
+	data_t toReturnData = mid -> m_data;
 
 	free(mid);
 	mid = NULL;
@@ -92,9 +94,10 @@ extern		pdcll_t 	mvdcll_CreateDCLL()
 	return(list);
 }
 
-extern  	status_t	mvdcll_Insertfront(pdcll_t list, data_t newdata)
+extern  	status_t	mvdcll_InsertFront(pdcll_t list, data_t newdata)
 {
 	// Code
+
 
 	// Error checking
 	if(NULL == list)
@@ -106,7 +109,7 @@ extern  	status_t	mvdcll_Insertfront(pdcll_t list, data_t newdata)
 	return(mvdcll_GenericInsert(list, list -> phead, mvdcll_CreateNode(newdata), list -> phead -> pnext));
 }
 
-extern  	int  	mvdcll_RemoveBack(pdcll_t list)
+extern  	data_t  	mvdcll_RemoveBack(pdcll_t list)
 {
 	// Code
 
@@ -114,23 +117,23 @@ extern  	int  	mvdcll_RemoveBack(pdcll_t list)
 	if(NULL == list)
 	{
 		fprintf(stderr,"ERROR : List is not found.\n");
-		return(FAILURE);
+		exit(FAILURE);
 	}
 
 	// Error checking 
 	if( list -> NrElements <= 0 )
 	{
 		fprintf(stderr,"ERROR: List is Empty.\n");
-		return(FAILURE);
+		exit(FAILURE);
 	}
 
 	// All is good
 	pnode_t  	runner = list -> phead -> pprev -> pprev;
 
-	return(mvdcll_GenericRemove(list, runner, runner -> pnext, runner -> pnext -> pnext))
+	return(mvdcll_GenericRemove(list, runner, runner -> pnext, runner -> pnext -> pnext));
 }
 
- extern  	void  	mvdcll_PrintDCLL(pdcll_t list)
+ extern  	void  	mvdcll_PrintDCLL(pdcll_t list, PRINTFUNC printproc)
  {
  	// Error checking
  	if( NULL == list )
@@ -146,7 +149,7 @@ extern  	int  	mvdcll_RemoveBack(pdcll_t list)
  	while(runner != list -> ptail)
  	{
  		// Loop body
- 		printproc(runner -> m_pdata);
+ 		printproc(runner -> m_data);
  		runner = runner -> pnext;
  	}
 
@@ -157,6 +160,8 @@ extern  	int  	mvdcll_RemoveBack(pdcll_t list)
 extern  	void 	mvdcll_DestroyDCLL(ppdcll_t plist)
 {
 	// Code
+fprintf(stdout,"destroying\n");
+
 	pdcll_t  	list = *plist;
 
 	pnode_t  	runner = list -> phead;
@@ -182,4 +187,6 @@ extern  	void 	mvdcll_DestroyDCLL(ppdcll_t plist)
 	*plist = NULL;
 
 	// Destroyed List
+fprintf(stdout,"Destroyed\n");
+
 }

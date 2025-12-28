@@ -60,8 +60,8 @@ int main(void)
 	}
 
 	// Printiong unsorted array
-	printf("\n\n");
-	printf("Array before Quick Sort : \n");
+	//printf("\n\n");
+	//printf("Array before Quick Sort : \n");
 	/*for(int le = 0; le < NrElements; le++)
 	{
 		// Loop body
@@ -69,7 +69,7 @@ int main(void)
 	}*/
 
 	// Calling quick sort function
-	printf("\n\n");
+	printf("\n");
 	time_t start_time = time(0);
 
 	printf("Sorting......\n");
@@ -87,7 +87,7 @@ int main(void)
 
 	// Printing Sorted array
 	printf("\n\n");
-	printf("Array after Quick Sort : \n");
+	//printf("Array after Quick Sort : \n");
 	/*for(int le = 0; le < NrElements; le++)
 	{
 		// Loop body

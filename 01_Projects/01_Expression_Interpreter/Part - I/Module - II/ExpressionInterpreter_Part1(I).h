@@ -13,6 +13,9 @@
 #ifndef 	EIP_H
 #define 	EIP_H
 
+// Headers
+//#include "doublyCircularLinkedList.h"
+#include "queue.h"
 
 // Constants and macros
 #ifndef  	RET_VALUES
@@ -25,9 +28,19 @@
 
 
 // ------------------- Helper Function declaration --------------------
-extern  mvStringSeparator(char *String);
+extern  void*  	xmalloc_M(size_t nrbytes);
 
-extern 	mvStringTokenization(char *token);
+extern  pqueue_t  CreateQueue();
+
+extern  void	mvStringSeparator(char *String, pqueue_t queue);
+
+extern 	void	mvStringTokenization(char *token, pqueue_t queue);
+
+extern  void  	mvPrintToken(pqueue_t queue);
+
+extern  void  	printdata(data_t data);
+
+extern  void  	mvDestroy(pqueue_t queue);
 
 
 #endif 		/*	EIP_H	*/

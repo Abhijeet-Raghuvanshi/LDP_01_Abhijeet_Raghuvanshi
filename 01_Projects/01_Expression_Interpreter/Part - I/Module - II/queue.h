@@ -24,9 +24,9 @@ extern 	pqueue_t 	mvqueue_CreateQueue();
 
 extern  status_t	mvqueue_Enqueue(pqueue_t queue, data_t newnode);
 
-extern 	int 		mvqueue_Dequeue(pqueue_t queue);
+extern 	data_t 		mvqueue_Dequeue(pqueue_t queue);
 
-extern 	void 		mvqueue_PrintQueue(pqueue_t queue);
+extern 	void 		mvqueue_PrintQueue(pqueue_t queue, PRINTFUNC printproc);
 
 extern 	void 		mvqueue_DestroyQueue(ppqueue_t pqueue); 
 
