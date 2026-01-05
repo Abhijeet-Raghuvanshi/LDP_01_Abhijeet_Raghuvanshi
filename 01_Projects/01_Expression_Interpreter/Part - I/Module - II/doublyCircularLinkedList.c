@@ -106,7 +106,9 @@ extern  	status_t	mvdcll_InsertFront(pdcll_t list, data_t newdata)
 		return(FAILURE);
 	}
 
-	return(mvdcll_GenericInsert(list, list -> phead, mvdcll_CreateNode(newdata), list -> phead -> pnext));
+	
+	pnode_t newnode = mvdcll_CreateNode(newdata);
+	return(mvdcll_GenericInsert(list, list -> phead, newnode, list -> phead -> pnext));
 }
 
 extern  	data_t  	mvdcll_RemoveBack(pdcll_t list)
@@ -146,10 +148,12 @@ extern  	data_t  	mvdcll_RemoveBack(pdcll_t list)
 
  	pnode_t  	runner = list -> phead -> pnext;
 
+
  	while(runner != list -> ptail)
  	{
  		// Loop body
- 		printproc(runner -> m_data);
+ 		// printproc(runner -> m_data);
+ 		fprintf(stdout, "{%s}", runner -> m_data);
  		runner = runner -> pnext;
  	}
 
@@ -187,6 +191,6 @@ fprintf(stdout,"destroying\n");
 	*plist = NULL;
 
 	// Destroyed List
-fprintf(stdout,"Destroyed\n");
+	fprintf(stdout,"Destroyed\n");
 
 }

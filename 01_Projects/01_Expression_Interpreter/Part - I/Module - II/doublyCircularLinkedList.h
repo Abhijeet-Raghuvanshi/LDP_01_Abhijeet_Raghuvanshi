@@ -32,7 +32,7 @@ typedef 	struct Node 	node_t;
 typedef 	struct Node* 	pnode_t;
 typedef 	struct Node** 	ppnode_t;
 
-typedef  	void* 		data_t;
+typedef  	void* 	data_t;
 typedef  	int  		status_t;
 
 // structs

@@ -19,7 +19,10 @@
 int main(void)
 {
 	// Local variable definnition
-	char String[1024];
+	char*	String = (char*) malloc(1024);
+	
+
+
 	//int size = 1024; 
 
     // Code
@@ -28,26 +31,55 @@ int main(void)
     //String = (char *) xmalloc_M(sizeof(char));
 
 
-	// Asking for string expression
-	fprintf(stdout,"Enter a string expression : ");
-	fgets(String, sizeof(String), stdin);
-	
-
 	// Creating Queue
 	pqueue_t 	queue = CreateQueue();
 
+	// Asking for string expression
+	fprintf(stdout,"Enter a string expression : ");
+	fgets(String, sizeof(String), stdin);
+
+	int ole = 0;
+	int pos = 0;
+	int i = 0;
+
+
+	while(String[ole] != '\0')
+	{
+		char	subString[100];
+		i = pos;
+
+		for(int ile = ole; (String[ile] != ' ') && (String[ile] != '\0'); ile++)
+		{
+			subString[pos] = String[ile];
+			ole++;
+			pos++;
+		}
+
+		subString[pos] = '\0';
+		printf("%s\n", subString);
+		char*	token = (char*) malloc(100);
+		int j = 0;
+
+		for(int le = i; le <= pos; le++)
+		{
+			token[j] = subString[le];
+			j++;
+		}
+
+		mvStringTokenization(queue, token);
+		ole++;
+		pos = 0;
+	}
+
 
 	// Calling Separator for further processing
-	fprintf(stdout,"1\n");
 
-	mvStringSeparator(String, queue);
+	//mvStringSeparator(String, queue);
 	
-	fprintf(stdout,"2\n");
 
 
 	// Calling Print for printing the tokens
 	mvPrintToken(queue);
-	fprintf(stdout,"3\n");
 
 	// Destroying the data
 	mvDestroy(queue);

@@ -55,12 +55,14 @@ extern  void  	mvStringSeparator(char *String, pqueue_t queue)
 
 	// Local variables
 	int ole = 0;
+	int pos = 0;
+	int i = 0;
 
 
 	while(String[ole] != '\0')
 	{
 		char subString[100];
-		int pos = 0;
+		i = pos;
 
 		for(int ile = ole; (String[ile] != ' ') && (String[ile] != '\0'); ile++)
 		{
@@ -71,14 +73,14 @@ extern  void  	mvStringSeparator(char *String, pqueue_t queue)
 
 		subString[pos] = '\0';
 
-		mvStringTokenization(subString, queue);
+		mvStringTokenization(queue, subString);
 		ole++;
 	}
 
 }
 
 
-extern 	void 	mvStringTokenization(char *token, pqueue_t queue)
+extern 	void 	mvStringTokenization(pqueue_t queue, char* token)
 {
 	// Code
 
@@ -100,7 +102,8 @@ extern  void  	printdata(data_t data)
 	
 	//fprintf(stdout,"printing\t");
 
-	fprintf(stdout, "{%s}\t", data);
+	//fprintf(stdout, "{%s}", data);
+
 }
 
 extern  void  	mvDestroy(pqueue_t queue)

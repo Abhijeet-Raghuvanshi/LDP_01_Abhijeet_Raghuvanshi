@@ -18,8 +18,8 @@
 #include "queue.h"
 
 // Constants and macros
-#ifndef  	RET_VALUES
-#define  	RET_VALUES
+#ifndef  	_RET_VALUES
+#define  	_RET_VALUES
 
 #define  	SUCCESS 	0
 #define  	FAILURE 	-1
@@ -34,7 +34,7 @@ extern  pqueue_t  CreateQueue();
 
 extern  void	mvStringSeparator(char *String, pqueue_t queue);
 
-extern 	void	mvStringTokenization(char *token, pqueue_t queue);
+extern 	void	mvStringTokenization(pqueue_t queue, char* token);
 
 extern  void  	mvPrintToken(pqueue_t queue);
 
