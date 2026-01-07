@@ -63,9 +63,9 @@ typedef  	void(*PRINTFUNC)(data_t data);
 
 extern 		pdcll_t		mvdcll_CreateDCLL();
 
-extern  	status_t  	mvdcll_InsertFront(pdcll_t list, data_t m_data);
+extern 		status_t 	mvdcll_InsertBack(pdcll_t list, data_t newdata);
 
-extern  	data_t		mvdcll_RemoveBack(pdcll_t list);
+extern  	data_t		mvdcll_RemoveFront(pdcll_t list);
 
 extern  	void 		mvdcll_PrintDCLL(pdcll_t list, PRINTFUNC printproc);
 

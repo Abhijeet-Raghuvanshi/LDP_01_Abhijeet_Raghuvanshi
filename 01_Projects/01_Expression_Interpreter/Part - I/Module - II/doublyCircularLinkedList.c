@@ -94,45 +94,34 @@ extern		pdcll_t 	mvdcll_CreateDCLL()
 	return(list);
 }
 
-extern  	status_t	mvdcll_InsertFront(pdcll_t list, data_t newdata)
+extern status_t mvdcll_InsertBack(pdcll_t list, data_t newdata)
 {
-	// Code
-
-
-	// Error checking
-	if(NULL == list)
-	{
-		fprintf(stderr,"ERROR: List is not found.\n");
-		return(FAILURE);
-	}
-
-	
-	pnode_t newnode = mvdcll_CreateNode(newdata);
-	return(mvdcll_GenericInsert(list, list -> phead, newnode, list -> phead -> pnext));
+    // Code
+    if(NULL == list)
+    {
+        fprintf(stderr, "ERROR: List is not present\n");
+        return(FAILURE);
+    }
+        
+    return(mvdcll_GenericInsert(list, list->phead->pprev, mvdcll_CreateNode(newdata), list->phead));
 }
 
-extern  	data_t  	mvdcll_RemoveBack(pdcll_t list)
+extern data_t mvdcll_RemoveFront(pdcll_t list)
 {
-	// Code
-
-	// Error Checking
-	if(NULL == list)
-	{
-		fprintf(stderr,"ERROR : List is not found.\n");
-		exit(FAILURE);
-	}
-
-	// Error checking 
-	if( list -> NrElements <= 0 )
-	{
-		fprintf(stderr,"ERROR: List is Empty.\n");
-		exit(FAILURE);
-	}
-
-	// All is good
-	pnode_t  	runner = list -> phead -> pprev -> pprev;
-
-	return(mvdcll_GenericRemove(list, runner, runner -> pnext, runner -> pnext -> pnext));
+    // Code
+    if(NULL == list)
+    {
+        fprintf(stderr, "ERROR: List is not present\n");
+        return(NULL);
+    }
+    
+    if(list-> NrElements < 0)
+    {
+        fprintf(stderr, "ERROR: List is empty");
+        return(NULL);
+    }
+    
+    return(mvdcll_GenericRemove(list, list->phead, list->phead->pnext, list->phead->pnext->pnext));
 }
 
  extern  	void  	mvdcll_PrintDCLL(pdcll_t list, PRINTFUNC printproc)
@@ -152,8 +141,8 @@ extern  	data_t  	mvdcll_RemoveBack(pdcll_t list)
  	while(runner != list -> ptail)
  	{
  		// Loop body
- 		// printproc(runner -> m_data);
- 		fprintf(stdout, "{%s}", runner -> m_data);
+ 		 printproc(runner -> m_data);
+ 		//fprintf(stdout, "{%s}", runner -> m_data);
  		runner = runner -> pnext;
  	}
 

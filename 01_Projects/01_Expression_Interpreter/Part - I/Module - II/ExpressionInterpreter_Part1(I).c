@@ -21,24 +21,7 @@ Description :
 
 // Helper function definition 
 
-extern  void*  	xmalloc_M(size_t nrbytes)
-{
-	// Code
-
-	void* 	p = (void*) malloc(nrbytes);
-
-	// Error checking
-	if(NULL == p)
-	{
-		fprintf(stderr, "ERROR: Out Of Memory.\n");
-		exit(FAILURE);
-	}
-
-	// All is good
-	return(p);
-}
-
-extern  pqueue_t  CreateQueue()
+static  pqueue_t  CreateQueue()
 {
 	// Code
 
@@ -49,38 +32,47 @@ extern  pqueue_t  CreateQueue()
 	return(queue);
 }
 
-extern  void  	mvStringSeparator(char *String, pqueue_t queue)
+extern  void  	mvProcessExpression(char *String)
 {
 	// Code
 
-	// Local variables
-	int ole = 0;
-	int pos = 0;
-	int i = 0;
+	// Creating Queue
+	pqueue_t t_queue = mvqueue_CreateQueue();
 
+	// Generating token
+	int String_index = 0;
 
-	while(String[ole] != '\0')
+	while(String[String_index] != '\0')
 	{
-		char subString[100];
-		i = pos;
+		char* token = (char*) malloc(100);
+		int t_index = 0;
 
-		for(int ile = ole; (String[ile] != ' ') && (String[ile] != '\0'); ile++)
+		while(String[String_index] != ' ' && String[String_index] != '\0')
 		{
-			subString[pos] = String[ile];
-			ole++;
-			pos++;
+			// Loop body 
+			token[t_index] = String[String_index];
+			t_index++;
+			String_index++;
 		}
 
-		subString[pos] = '\0';
+		token[t_index] = '\0';
 
-		mvStringTokenization(queue, subString);
-		ole++;
+		mvStringTokenizer(t_queue, token);
+
+		String_index++;
 	}
+
+	// Printing 
+	mvPrintToken(t_queue);
+
+	// Destroying 
+	mvDestroy(t_queue);
+
 
 }
 
 
-extern 	void 	mvStringTokenization(pqueue_t queue, char* token)
+static 	void	mvStringTokenizer(pqueue_t queue, char* token)
 {
 	// Code
 
@@ -102,11 +94,11 @@ extern  void  	printdata(data_t data)
 	
 	//fprintf(stdout,"printing\t");
 
-	//fprintf(stdout, "{%s}", data);
+	fprintf(stdout, "{%s}", data);
 
 }
 
-extern  void  	mvDestroy(pqueue_t queue)
+static  void  	mvDestroy(pqueue_t queue)
 {
 	// Code
 

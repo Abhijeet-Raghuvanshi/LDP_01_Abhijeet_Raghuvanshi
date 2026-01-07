@@ -16,19 +16,21 @@
 int main(void)
 {
 	// Local variable definnition
-	char String[1024]; 
+	char* String = (char*) malloc(1024); 
 
-
+	// Module I
     // Code
 
 	// Asking for string expression
 	fprintf(stdout,"Enter a string expression : ");
-	fgets(String, sizeof(String), stdin);
+	fgets(String, 1024, stdin);
 
 	// Printing expression
 	fprintf(stdout,"Entered string : ");
 	fprintf(stdout, "%s", String);
 
+	// Free the allocated space
+	free(String);
 
 	// Returning success
 	return(SUCCESS);

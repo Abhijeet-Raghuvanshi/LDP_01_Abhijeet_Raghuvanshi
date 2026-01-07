@@ -28,19 +28,18 @@
 
 
 // ------------------- Helper Function declaration --------------------
-extern  void*  	xmalloc_M(size_t nrbytes);
 
-extern  pqueue_t  CreateQueue();
+extern  void  	mvProcessExpression(char *String);
 
-extern  void	mvStringSeparator(char *String, pqueue_t queue);
+static  pqueue_t  CreateQueue();
 
-extern 	void	mvStringTokenization(pqueue_t queue, char* token);
+static 	void	mvStringTokenizer(pqueue_t queue, char* token);
 
 extern  void  	mvPrintToken(pqueue_t queue);
 
 extern  void  	printdata(data_t data);
 
-extern  void  	mvDestroy(pqueue_t queue);
+static  void  	mvDestroy(pqueue_t queue);
 
 
 #endif 		/*	EIP_H	*/

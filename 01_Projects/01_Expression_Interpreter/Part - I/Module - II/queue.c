@@ -24,13 +24,13 @@ extern  status_t 	mvqueue_Enqueue(pqueue_t queue, data_t newdata)
 	// Code
 
 
-	return(mvdcll_InsertFront(queue, newdata));
+	return(mvdcll_InsertBack(queue, newdata));
 }
 
 extern  data_t 	mvqueue_Dequeue(pqueue_t queue)
 {
 	// Code
-	return(mvdcll_RemoveBack(queue));
+	return(mvdcll_RemoveFront(queue));
 }
 
 extern  void 	mvqueue_PrintQueue(pqueue_t queue, PRINTFUNC printproc)
