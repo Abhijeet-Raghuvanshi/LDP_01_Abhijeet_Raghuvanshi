@@ -1,5 +1,5 @@
 /**
- * @file : ExpressionInterpreter_Part1(I).h
+ * @file : ExpressionInterpreter.h
  * @brief : Header file for ExpressionInterpreter_Part(I) source code.
  * @author : Abhijeet Raghuvanshi (raghuvanshiabhijeet6@gmail.com)
  * @Copyright : -
@@ -14,7 +14,6 @@
 #define 	EIP_H
 
 // Headers
-//#include "doublyCircularLinkedList.h"
 #include "queue.h"
 
 // Constants and macros
@@ -33,7 +32,7 @@ extern  void  	mvProcessExpression(char *String);
 
 static  pqueue_t  CreateQueue();
 
-static 	void	mvStringTokenizer(pqueue_t queue, char* token);
+static 	void	mvStringTokenizer(pqueue_t queue, char* String);
 
 extern  void  	mvPrintToken(pqueue_t queue);
 

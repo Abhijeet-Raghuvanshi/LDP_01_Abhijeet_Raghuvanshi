@@ -1,5 +1,5 @@
 /**
- * @file : ExpressionInterpreter_Part1(I).c
+ * @file : ExpressionInterpreter.c
  * @brief : Source code file for the helper function of project Expression Interpreter (Part 1).
  * @author : Abhijeet Raghuvanshi (raghuvanshiabhijeet6@gmail.com)
  * @Copyright : -

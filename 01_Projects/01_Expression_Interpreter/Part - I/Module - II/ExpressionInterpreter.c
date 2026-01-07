@@ -1,5 +1,5 @@
 /**
- * @file : ExpressionInterpreter_Part1(I).c
+ * @file : ExpressionInterpreter.c
  * @brief : Source code file for the helper function of project Expression Interpreter (Part 1).
  * @author : Abhijeet Raghuvanshi (raghuvanshiabhijeet6@gmail.com)
  * @Copyright : -
@@ -17,7 +17,6 @@ Description :
 #include <stdio.h>
 #include <stdlib.h>
 #include "ExpressionInterpreter_Part1(I).h"
-#include "doublyCircularLinkedList.h"
 
 // Helper function definition 
 
@@ -32,35 +31,16 @@ static  pqueue_t  CreateQueue()
 	return(queue);
 }
 
+
 extern  void  	mvProcessExpression(char *String)
 {
 	// Code
 
 	// Creating Queue
-	pqueue_t t_queue = mvqueue_CreateQueue();
+	pqueue_t t_queue = CreateQueue();
 
-	// Generating token
-	int String_index = 0;
-
-	while(String[String_index] != '\0')
-	{
-		char* token = (char*) malloc(100);
-		int t_index = 0;
-
-		while(String[String_index] != ' ' && String[String_index] != '\0')
-		{
-			// Loop body 
-			token[t_index] = String[String_index];
-			t_index++;
-			String_index++;
-		}
-
-		token[t_index] = '\0';
-
-		mvStringTokenizer(t_queue, token);
-
-		String_index++;
-	}
+	// Tokenization
+	mvStringTokenizer(t_queue, String);
 
 	// Printing 
 	mvPrintToken(t_queue);
@@ -72,13 +52,39 @@ extern  void  	mvProcessExpression(char *String)
 }
 
 
-static 	void	mvStringTokenizer(pqueue_t queue, char* token)
+static 	void	mvStringTokenizer(pqueue_t queue, char* String)
 {
 	// Code
 
-	// Enqueue token inside queue
+	// Generating token
+	int String_index = 0;
 
-	mvqueue_Enqueue(queue, token);
+	while(String[String_index] != '\n')
+	{
+		char* token = (char*) malloc(100);
+		int t_index = 0;
+
+		while(String[String_index] != ' ' && String[String_index] != '\0' && String[String_index] != '\n')
+		{
+			// Loop body 
+			token[t_index] = String[String_index];
+			t_index++;
+			String_index++;
+		}
+
+		token[t_index] = '\0';
+		char* Temp = realloc(token, t_index + 1);
+		token = Temp;
+
+		mvqueue_Enqueue(queue, token);
+
+		if(String[String_index] == '\n')
+		{
+			break;
+		}
+
+		String_index++;
+	}
 
 }
 
@@ -91,10 +97,8 @@ extern  void  	mvPrintToken(pqueue_t queue)
 extern  void  	printdata(data_t data)
 {
 	// Code
-	
-	//fprintf(stdout,"printing\t");
 
-	fprintf(stdout, "{%s}", data);
+	fprintf(stdout, "{%s}\t", data);
 
 }
 

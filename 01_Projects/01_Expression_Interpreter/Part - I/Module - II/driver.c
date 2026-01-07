@@ -10,9 +10,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "doublyCircularLinkedList.h"
-#include "queue.h"
 #include "ExpressionInterpreter_Part1(I).h"
+#include "mvStringlib.h"
 
 
 // Entry point function
@@ -27,7 +26,8 @@ int main(void)
 	fprintf(stdout, "Enter a string expression (with spaces) : ");
 	fgets(String, 1024, stdin);
 
-	//fprintf(stdout, "%s\n", String);
+	// Reallocation of String
+	String = realloc(String, mvStringLength(String) + 1);
 
 	// Module II
 	mvProcessExpression(String);

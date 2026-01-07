@@ -141,8 +141,7 @@ extern data_t mvdcll_RemoveFront(pdcll_t list)
  	while(runner != list -> ptail)
  	{
  		// Loop body
- 		 printproc(runner -> m_data);
- 		//fprintf(stdout, "{%s}", runner -> m_data);
+ 		printproc(runner -> m_data);
  		runner = runner -> pnext;
  	}
 
@@ -153,7 +152,8 @@ extern data_t mvdcll_RemoveFront(pdcll_t list)
 extern  	void 	mvdcll_DestroyDCLL(ppdcll_t plist)
 {
 	// Code
-fprintf(stdout,"destroying\n");
+
+	// Destroying list
 
 	pdcll_t  	list = *plist;
 
@@ -179,7 +179,6 @@ fprintf(stdout,"destroying\n");
 	list = NULL;
 	*plist = NULL;
 
-	// Destroyed List
-	fprintf(stdout,"Destroyed\n");
+	// List destroyed
 
 }
