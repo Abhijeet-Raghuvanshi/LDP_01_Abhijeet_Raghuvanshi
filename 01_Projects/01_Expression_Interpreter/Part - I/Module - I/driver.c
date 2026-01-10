@@ -31,6 +31,7 @@ int main(void)
 
 	// Free the allocated space
 	free(String);
+	String = NULL;
 
 	// Returning success
 	return(SUCCESS);

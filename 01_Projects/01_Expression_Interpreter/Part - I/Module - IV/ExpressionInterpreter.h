@@ -44,6 +44,8 @@ static  void  	mvInorderToPostorder(pqueue_t queue);
 
 static  int  	mvPriority(char* token);
 
+static  void    mvComparePriority(pstack_t OperatorStack, char* StackTop, char* token);
+
 static  pstack_t  mvCreateStack();
 
 static  int  	mvIsOperator(char* token);

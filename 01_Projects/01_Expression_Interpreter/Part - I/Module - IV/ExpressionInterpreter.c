@@ -52,7 +52,7 @@ extern  void  	mvProcessExpression(char *String)
 	// Tokenization
 	mvStringTokenizer(t_queue, String);
 
-	// Module III & Module IV
+	// Module III & Module IV & Module V
 	mvInorderToPostorder(t_queue);
 
 	// Destroying 
@@ -126,25 +126,8 @@ static  void  	mvInorderToPostorder(pqueue_t queue)
 	 		{
 	 			char*  	StackTop = mvstack_Peek(OperatorStack);
 
-	 			if(mvPriority(StackTop) > mvPriority(token))
-	 			{
-	 				// POP all elements 
-	 				
-	 				while( 0 != OperatorStack -> NrElements)
-	 				{
-	 					char*	StackToken = mvstack_Pop(OperatorStack);
-	 					printdata(StackToken);
-	 					free(StackToken);
-	 					StackToken = NULL;
-	 				}
-
-	 				mvstack_Push(OperatorStack, token);
-	 			}
-
-	 			else
-	 			{
-	 				mvstack_Push(OperatorStack, token);
-	 			}
+	 			// Comparing and pushing operator on its correct position
+	 			mvComparePriority(OperatorStack, StackTop, token);
 	 		
 	 		}
 	 		
@@ -177,6 +160,32 @@ static  void  	mvInorderToPostorder(pqueue_t queue)
 
 	// Destroying stack
 	mvDestroyStack(OperatorStack);
+
+}
+
+static  void    mvComparePriority(pstack_t OperatorStack, char* StackTop, char* token)
+{
+	// Code
+
+	if(mvPriority(StackTop) > mvPriority(token))
+	{
+	 	// POP all elements 
+	 				
+	 	while( 0 != OperatorStack -> NrElements)
+	 	{
+	 		char*	StackToken = mvstack_Pop(OperatorStack);
+	 		printdata(StackToken);
+	 		free(StackToken);
+	 		StackToken = NULL;
+	 	}
+
+	 	mvstack_Push(OperatorStack, token);
+	 }
+
+	 else
+	 {
+	 	mvstack_Push(OperatorStack, token);
+	 }
 
 }
 
