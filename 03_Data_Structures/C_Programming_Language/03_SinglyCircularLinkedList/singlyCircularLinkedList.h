@@ -74,7 +74,7 @@ extern 	int 	mvRemoveBefore(pscl_t list, int existingdata);
 extern 	int 	mvRemoveAt(pscl_t list, int index);
 
 //------------------ Display/Print Function --------------
-extern 	status_t	mvPrintSCL(pscl_t list);
+extern 	status_t	mvPrintSCLForward(pscl_t list);
 
 //----------------- Destroy List ---------------------
 extern 	void	mvDestroyList(ppscl_t plist); 

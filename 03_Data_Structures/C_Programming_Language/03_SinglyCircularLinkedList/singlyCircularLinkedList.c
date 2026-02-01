@@ -384,7 +384,7 @@ extern int  	mvRemoveAt(pscl_t list, int index)
 }
 
 // -------------- Display/Print Function ----------------
-extern  status_t 	mvPrintSCL(pscl_t list)
+extern  status_t 	mvPrintSCLForward(pscl_t list)
 {
 	// Code
 
@@ -410,6 +410,7 @@ extern  status_t 	mvPrintSCL(pscl_t list)
 	fprintf(stdout,"{START}\n");
 	return(SUCCESS);
 }
+
 
 // --------------- Destroy Function --------------
 extern  void  	mvDestroyList(ppscl_t plist)
